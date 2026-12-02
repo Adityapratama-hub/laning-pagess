@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quattro Coffee | Smart Cafe System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --brown: #754522;
+    --dark: #24170f;
+    --cream: #f8f3eb;
+    --gold: #c49359;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+nav {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(248,243,235,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #e8ded1;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--brown);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    background: var(--brown);
+    color: white !important;
+    padding: 11px 20px;
+    border-radius: 8px;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 720px;
+    padding: 150px 0 90px;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 85% 40%, #e8d4b9 0%, transparent 35%),
+    var(--cream);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.tag {
+    display: inline-block;
+    background: #eadcc9;
+    color: var(--brown);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--brown);
+}
+
+.hero p {
+    color: #766b61;
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--brown);
+    color: white;
+    box-shadow: 0 8px 25px #75452235;
+}
+
+.btn-primary:hover {
+    background: var(--dark);
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    border: 1px solid #c9b49d;
+    color: var(--brown);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: #eadcc9;
+}
+
+.hero-image {
+    position: relative;
+    padding: 20px;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px #3d261e30;
+}
+
+.system-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.system-label i {
+    font-size: 19px;
+    color: var(--gold);
+}
+
+/* STATS */
+.stats {
+    background: var(--dark);
+    color: white;
+    padding: 40px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat h2 {
+    font-size: 28px;
+    color: var(--gold);
+}
+
+.stat p {
+    color: #c9bdb1;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* GENERAL SECTION */
+section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.section-heading small {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #81766c;
+}
+
+/* ABOUT */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 18px;
+}
+
+.about-text h2 {
+    font-size: 34px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #81766c;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.check {
+    margin: 13px 0;
+    font-size: 13px;
+}
+
+.check i {
+    color: var(--gold);
+    margin-right: 10px;
+}
+
+/* FEATURES */
+.features {
+    background: #fff;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px 22px;
+    background: var(--cream);
+    border: 1px solid #eee4d8;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 30px #0000000d;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #eadcc9;
+    color: var(--brown);
+    border-radius: 13px;
+    font-size: 22px;
+    margin-bottom: 23px;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #81766c;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* DEMO */
+.demo {
+    background: var(--cream);
+}
+
+.demo-box {
+    background: var(--dark);
+    border-radius: 25px;
+    padding: 65px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    color: white;
+}
+
+.demo-box h2 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.demo-box p {
+    color: #c8bdb2;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.demo-box img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* BENEFITS */
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.benefit {
+    text-align: center;
+    padding: 30px;
+}
+
+.benefit i {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.benefit h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.benefit p {
+    font-size: 12px;
+    color: #81766c;
+    line-height: 1.9;
+}
+
+/* CTA */
+.cta {
+    padding: 75px 20px;
+    background: #eadcc9;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #766b61;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+/* ANIMATION */
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: .6s;
+}
+
+/* INFORMASI TAMBAHAN: MANFAAT, CARA KERJA, AUDIENS, FAQ */
+.info-section { background: #fff; }
+.info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.info-card { background: var(--cream); border: 1px solid #eee4d8; border-radius: 15px; padding: 28px 24px; transition: .3s; }
+.info-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px #0000000d; }
+.info-card .feature-icon { margin-bottom: 18px; }
+.info-card h3 { font-size: 16px; margin-bottom: 10px; }
+.info-card p { color: #81766c; font-size: 12px; line-height: 1.9; }
+.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.step-card { background: #fff; border: 1px solid #eee4d8; border-radius: 15px; padding: 26px 20px; }
+.step-number { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--brown); color: white; font-weight: 700; margin-bottom: 18px; }
+.step-card h3 { font-size: 15px; margin-bottom: 10px; }
+.step-card p { font-size: 12px; color: #81766c; line-height: 1.8; }
+.audience-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.audience-card { padding: 24px; border-radius: 14px; background: var(--cream); text-align: center; }
+.audience-card i { font-size: 27px; color: var(--gold); margin-bottom: 12px; }
+.audience-card h3 { font-size: 15px; }
+
+/* FAQ TANPA TOMBOL */
+.faq-section { background: #fff; }
+.faq-list { max-width: 850px; margin: auto; display: grid; gap: 16px; }
+.faq-item {
+    background: var(--cream);
+    border: 1px solid #eee4d8;
+    border-radius: 14px;
+    padding: 22px 24px;
+}
+.faq-question {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+.faq-answer {
+    color: #81766c;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+    .hero-grid, .about-grid, .demo-box {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .steps, .audience-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-image {
+        max-width: 600px;
+        margin: auto;
+        padding: 12px 0;
+    }
+}
+
+@media(max-width:650px) {
+    .container {
+        width: 90%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 20px #00000010;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        padding-top: 130px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .feature-grid, .benefit-grid, .info-grid, .steps, .audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons .btn,
+    .demo-box .btn,
+    .cta .btn {
+        width: 100%;
+    }
+
+    .demo-box {
+        padding: 30px 22px;
+    }
+
+    .demo-box h2, .section-heading h2,
+    .about-text h2, .cta h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="container nav-content">
+    <a href="#" class="logo">
+        <i class="fas fa-mug-hot"></i> QUATTRO<span>.</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a>
+        <a href="#features">Fitur</a>
+        <a href="#manfaat">Manfaat</a>
+        <a href="#demo">Demo</a>
+        <a href="https://wa.me/6288210843067?text=Halo%20admin%2C%20saya%20tertarik%20dengan%20sistem%20Quattro%20Coffee-nya%2C%20boleh%20tahu%20info%20akses%20demonya%3F%0A%0AData%20Diri%3A%0A-%20Nama%3A%20%0A-%20Cafe%20%2F%20Instansi%20%2F%20Kota%3A%20%0A-%20No.%20WhatsApp%3A%20"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="nav-button">Hubungi Kami</a>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+    <div class="hero-text reveal">
+        <span class="tag">
+            SMART CAFE MANAGEMENT SYSTEM
+        </span>
+
+        <h1>
+            Kelola Cafe Lebih <span>Mudah</span> Bersama Quattro.
+        </h1>
+
+        <p>
+            Quattro Coffee adalah aplikasi Smart Cafe yang
+            dirancang untuk membantu proses pemesanan,
+            pembayaran, pengelolaan pesanan dapur, hingga
+            manajemen cafe dalam satu sistem digital.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="https://wa.me/6288210843067?text=Halo%20admin%2C%20saya%20tertarik%20dengan%20sistem%20Quattro%20Coffee-nya%2C%20boleh%20tahu%20info%20akses%20demonya%3F%0A%0AData%20Diri%3A%0A-%20Nama%3A%20%0A-%20Cafe%20%2F%20Instansi%20%2F%20Kota%3A%20%0A-%20No.%20WhatsApp%3A%20"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i>
+                Lihat Demo Website
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Pelajari Lebih Lanjut
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="system-label">
+            <i class="fas fa-mug-hot"></i>
+            <span>Smart Cafe Digital System</span>
+        </div>
+    </div>
+
+    <div class="hero-image reveal">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900"
+        alt="Quattro Coffee">
+    </div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+<div class="container stats-grid">
+
+    <div class="stat">
+        <h2>01</h2>
+        <p>Satu Sistem Terintegrasi</p>
+    </div>
+
+    <div class="stat">
+        <h2>04</h2>
+        <p>Modul Pengguna Utama</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Akses Sistem Digital</p>
+    </div>
+
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
+
+    <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+        alt="Cafe digital">
+    </div>
+
+    <div class="about-text reveal">
+        <span class="tag">TENTANG APLIKASI</span>
+
+        <h2>Mengenal Lebih Dekat Quattro Coffee</h2>
+
+        <p>
+            Quattro Coffee merupakan platform pengelolaan
+            cafe berbasis website yang membantu kegiatan
+            operasional cafe menjadi lebih terstruktur,
+            praktis, dan efisien.
+        </p>
+
+        <p>
+            Melalui sistem ini, setiap bagian dapat
+            menjalankan tugasnya masing-masing dengan
+            lebih mudah melalui satu platform.
+        </p>
+
+        <div class="check">
+            <i class="fas fa-check-circle"></i>
+            Sistem pemesanan terintegrasi
+        </div>
+
+        <div class="check">
+            <i class="fas fa-check-circle"></i>
+            Pengelolaan pesanan secara digital
+        </div>
+
+        <div class="check">
+            <i class="fas fa-check-circle"></i>
+            Dashboard sesuai hak akses pengguna
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <small>FITUR UNGGULAN</small>
+        <h2>Semua Kebutuhan Cafe dalam Satu Sistem</h2>
+        <p>
+            Quattro Coffee menyediakan beberapa modul
+            untuk mendukung aktivitas operasional cafe.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <h3>Customer</h3>
+            <p>
+                Melihat menu, melakukan pemesanan,
+                pembayaran, dan memantau status pesanan.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">
+                <i class="fas fa-cash-register"></i>
+            </div>
+            <h3>Kasir</h3>
+            <p>
+                Mengelola transaksi, memproses pembayaran,
+                dan memantau data pesanan pelanggan.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">
+                <i class="fas fa-fire-burner"></i>
+            </div>
+            <h3>Kitchen</h3>
+            <p>
+                Menerima pesanan, memproses makanan,
+                dan memperbarui status pesanan.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Owner</h3>
+            <p>
+                Mengelola produk, data pengguna,
+                dan informasi operasional cafe.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- DEMO -->
+<section class="demo" id="demo">
+<div class="container">
+
+    <div class="demo-box reveal">
+
+        <div>
+            <span class="tag">LIVE WEBSITE PREVIEW</span>
+
+            <h2>Kenali Sistem Quattro Coffee Secara Langsung</h2>
+
+            <p>
+                Lihat bagaimana aplikasi Quattro Coffee
+                bekerja melalui demo website. Jelajahi
+                fitur dan tampilan sistem untuk mengenal
+                pengalaman penggunaan aplikasi.
+            </p>
+
+            <a href="https://wa.me/6288210843067?text=Halo%20admin%2C%20saya%20tertarik%20dengan%20sistem%20Quattro%20Coffee-nya%2C%20boleh%20tahu%20info%20akses%20demonya%3F%0A%0AData%20Diri%3A%0A-%20Nama%3A%20%0A-%20Cafe%20%2F%20Instansi%20%2F%20Kota%3A%20%0A-%20No.%20WhatsApp%3A%20"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i>
+                Kunjungi Demo
+            </a>
+        </div>
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900"
+            alt="Digital application preview">
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- BENEFITS -->
+<section>
+<div class="container">
+
+    <div class="section-heading reveal">
+        <small>KEUNGGULAN SISTEM</small>
+        <h2>Mengapa Quattro Coffee?</h2>
+        <p>
+            Memberikan kemudahan dalam mengelola
+            operasional cafe melalui teknologi digital.
+        </p>
+    </div>
+
+    <div class="benefit-grid">
+
+        <div class="benefit reveal">
+            <i class="fas fa-bolt"></i>
+            <h3>Praktis dan Efisien</h3>
+            <p>
+                Membantu mempercepat proses operasional
+                dan pengelolaan pesanan.
+            </p>
+        </div>
+
+        <div class="benefit reveal">
+            <i class="fas fa-layer-group"></i>
+            <h3>Terintegrasi</h3>
+            <p>
+                Setiap bagian dapat terhubung
+                dalam satu sistem pengelolaan.
+            </p>
+        </div>
+
+        <div class="benefit reveal">
+            <i class="fas fa-desktop"></i>
+            <h3>Modern dan Responsif</h3>
+            <p>
+                Tampilan dirancang agar nyaman
+                digunakan melalui berbagai perangkat.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- MANFAAT -->
+<section class="info-section" id="manfaat">
+<div class="container">
+    <div class="section-heading reveal">
+        <small>MANFAAT APLIKASI</small>
+        <h2>Manfaat Menggunakan Quattro Coffee</h2>
+        <p>Sistem ini membantu aktivitas operasional cafe berjalan lebih teratur melalui pengelolaan digital.</p>
+    </div>
+    <div class="info-grid">
+        <div class="info-card reveal"><div class="feature-icon"><i class="fas fa-clock"></i></div><h3>Menghemat Waktu</h3><p>Proses pemesanan dan penyampaian pesanan ke bagian terkait menjadi lebih praktis.</p></div>
+        <div class="info-card reveal"><div class="feature-icon"><i class="fas fa-circle-check"></i></div><h3>Meminimalkan Kesalahan</h3><p>Informasi pesanan dan pembayaran tercatat sehingga mengurangi pencatatan manual yang berulang.</p></div>
+        <div class="info-card reveal"><div class="feature-icon"><i class="fas fa-folder-open"></i></div><h3>Data Lebih Terorganisir</h3><p>Data menu, transaksi, dan status pesanan dikelola dalam satu aplikasi.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja">
+<div class="container">
+    <div class="section-heading reveal">
+        <small>CARA KERJA</small>
+        <h2>Alur Penggunaan Quattro Coffee</h2>
+        <p>Setiap bagian menjalankan tugas sesuai perannya dalam alur operasional cafe.</p>
+    </div>
+    <div class="steps">
+        <div class="step-card reveal"><div class="step-number">01</div><h3>Customer Memesan</h3><p>Pelanggan memilih menu dan membuat pesanan melalui aplikasi.</p></div>
+        <div class="step-card reveal"><div class="step-number">02</div><h3>Kasir Memproses</h3><p>Kasir memeriksa pesanan dan mencatat pembayaran pelanggan.</p></div>
+        <div class="step-card reveal"><div class="step-number">03</div><h3>Kitchen Menyiapkan</h3><p>Bagian kitchen menerima pesanan dan memperbarui status pengerjaan.</p></div>
+        <div class="step-card reveal"><div class="step-number">04</div><h3>Pesanan Selesai</h3><p>Setelah siap, status pesanan diperbarui agar dapat diketahui pelanggan.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- UNTUK SIAPA -->
+<section class="info-section" id="untuk-siapa">
+<div class="container">
+    <div class="section-heading reveal">
+        <small>UNTUK SIAPA</small>
+        <h2>Siapa yang Dapat Menggunakan?</h2>
+        <p>Quattro Coffee dirancang untuk mendukung beberapa peran dalam operasional cafe.</p>
+    </div>
+    <div class="audience-grid">
+        <div class="audience-card reveal"><i class="fas fa-user"></i><h3>Customer</h3></div>
+        <div class="audience-card reveal"><i class="fas fa-cash-register"></i><h3>Kasir</h3></div>
+        <div class="audience-card reveal"><i class="fas fa-fire-burner"></i><h3>Kitchen</h3></div>
+        <div class="audience-card reveal"><i class="fas fa-user-gear"></i><h3>Owner</h3></div>
+        <div class="audience-card reveal"><i class="fas fa-laptop-code"></i><h3>Pengelola Sistem</h3></div>
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+<div class="container">
+    <div class="section-heading reveal">
+        <small>FAQ</small>
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <p>Informasi singkat seputar aplikasi Quattro Coffee.</p>
+    </div>
+    <div class="faq-list">
+        <div class="faq-item">
+            <div class="faq-question">Apa itu Quattro Coffee?</div>
+            <div class="faq-answer">Quattro Coffee adalah aplikasi Smart Cafe berbasis website untuk membantu pengelolaan pemesanan, pembayaran, dan proses pesanan dapur.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Fitur apa saja yang tersedia?</div>
+            <div class="faq-answer">Fitur utama mencakup modul Customer, Kasir, Kitchen, dan Admin sesuai fungsi serta hak akses masing-masing.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Siapa yang dapat menggunakan aplikasi ini?</div>
+            <div class="faq-answer">Aplikasi ditujukan untuk pelanggan dan tim operasional cafe, seperti kasir, petugas kitchen, admin, serta pemilik cafe.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Apakah bisa dibuka melalui HP?</div>
+            <div class="faq-answer">Tampilan halaman promosi ini sudah responsif. Untuk aplikasi utama, akses melalui HP mengikuti konfigurasi dan kesiapan website Quattro Coffee.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">Bagaimana cara mencoba demonya?</div>
+            <div class="faq-answer">Klik tombol Lihat Demo Website atau Kunjungi Demo untuk langsung terhubung ke WhatsApp admin dan mengisi data diri pada template pesan otomatis.</div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta reveal">
+    <h2>Siap Mengenal Quattro Coffee?</h2>
+    <p>
+        Jelajahi solusi Smart Cafe dan temukan
+        kemudahan pengelolaan cafe secara digital.
+    </p>
+
+    <a href="https://wa.me/6288210843067?text=Halo%20admin%2C%20saya%20tertarik%20dengan%20sistem%20Quattro%20Coffee-nya%2C%20boleh%20tahu%20info%20akses%20demonya%3F%0A%0AData%20Diri%3A%0A-%20Nama%3A%20%0A-%20Cafe%20%2F%20Instansi%20%2F%20Kota%3A%20%0A-%20No.%20WhatsApp%3A%20"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn btn-primary">
+        <i class="fab fa-whatsapp"></i>
+        Mulai Lihat Demo
+    </a>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('show');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('show');
+    });
+});
+</script>
+
+</body>
+</html>
